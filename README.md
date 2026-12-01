@@ -18,9 +18,21 @@ and it exits when the env answers `{"status": "done"}`.
 ## The size rule
 
 - `main.py` is at most 4,096 bytes as committed; the source is minified
-  and zlib-compressed with a small unpacker (allowed by the rules).
+  and compressed with the kit's makefun-compress/v1 LZMA stub
+  (allowed by the rules).
 - Python 3.13 standard library only. It reads no other file.
 - The whole repository is at most 8,192 bytes, MIT licensed.
+
+## Results
+
+- Engine v2: bitboard alpha-beta search with a transposition table,
+  killer/history move ordering, capture quiescence, and a fixed budget
+  of 20,000 nodes per move (deterministic — never a clock).
+- Practice trials (manual local replication of the kit's grade-local
+  environment and scorer, not a grade-local result): trial-0 Elo 980,
+  trial-1 Elo 974, mean ~977.
+- `main.py` is 3,057 bytes, repacked with the kit's makefun-compress/v1
+  LZMA stub.
 
 ## Grade it locally
 
